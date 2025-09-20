@@ -1,0 +1,39 @@
+import discord
+from discord.ext import commands
+import os
+
+# Load your bot token from an environment variable for security
+# Replace 'YOUR_BOT_TOKEN_HERE' with your actual bot token if not using environment variables
+# For production, using environment variables (e.g., with python-dotenv) is recommended
+TOKEN = os.getenv('DISCORD_TOKEN') 
+if TOKEN is None:
+    print("Error: DISCORD_TOKEN environment variable not set. Please set it or replace 'os.getenv(\"DISCORD_TOKEN\")' with your bot token.")
+    exit()
+
+# Define intents for your bot
+# Intents specify which events your bot wants to receive from Discord
+intents = discord.Intents.default()
+intents.message_content = True  # Enable the message_content intent to read message content
+
+# Initialize the bot with a command prefix and intents
+bot = commands.Bot(command_prefix='!', intents=intents)
+
+# Event: Bot is ready
+@bot.event
+async def on_ready():
+    print(f'{bot.user} has connected to Discord!')
+
+# Command: Hello
+@bot.command(name='hello')
+async def hello(ctx):
+    """Responds with a greeting."""
+    await ctx.send(f'Hello, {ctx.author.name}!')
+
+# Command: Echo
+@bot.command(name='echo')
+async def echo(ctx, *, message: str):
+    """Repeats the message provided."""
+    await ctx.send(message)
+
+# Run the bot
+bot.run(TOKEN)
